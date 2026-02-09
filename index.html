@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Excuse Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, #dbeafe, #fce7f3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 28rem;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .question-section {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        label {
+            font-size: 1.25rem;
+            color: #374151;
+        }
+        
+        select {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            font-size: 1.125rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+        }
+        
+        select:focus {
+            border-color: #3b82f6;
+        }
+        
+        .question-mark {
+            font-size: 1.25rem;
+            color: #374151;
+            margin-left: 0.5rem;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .button-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .button-primary:hover {
+            background-color: #2563eb;
+        }
+        
+        .button-secondary {
+            background-color: #ec4899;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .button-secondary:hover {
+            background-color: #db2777;
+        }
+        
+        .button-tertiary {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        
+        .button-tertiary:hover {
+            background-color: #d1d5db;
+        }
+        
+        .result-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .reason-box {
+            background: linear-gradient(to right, #f3e8ff, #fce7f3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 2px solid #d8b4fe;
+        }
+        
+        .reason-text {
+            font-size: 1.25rem;
+            color: #1f2937;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .disclaimer {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Baby Excuse Generator</h1>
+        
+        <div class="question-section">
+            <label for="complaint">Why does my baby not</label>
+            <select id="complaint">
+                <option value="eat">eat</option>
+                <option value="sleep">sleep</option>
+                <option value="poop">poop</option>
+                <option value="stop crying">stop crying</option>
+                <option value="nap">nap</option>
+                <option value="play">play</option>
+                <option value="smile">smile</option>
+                <option value="burp">burp</option>
+            </select>
+            <span class="question-mark">?</span>
+        </div>
+
+        <div id="initialButton">
+            <button class="button button-primary" onclick="showReason()">
+                Tell me why 😭
+            </button>
+        </div>
+
+        <div id="resultSection" class="result-container hidden">
+            <div class="reason-box">
+                <p class="reason-text" id="reasonText"></p>
+            </div>
+            
+            <button class="button button-secondary" onclick="getAnotherReason()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                    <path d="M8 16H3v5"></path>
+                </svg>
+                That's not it, give me another reason
+            </button>
+
+            <button class="button button-tertiary" onclick="startOver()">
+                Start over
+            </button>
+        </div>
+
+        <p class="disclaimer">
+            *For entertainment purposes only. Consult your pediatrician for actual concerns.
+        </p>
+    </div>
+
+    <script>
+        const reasons = [
+            "They're teething",
+            "It's a growth spurt",
+            "Mercury is in retrograde",
+            "They're going through a developmental leap",
+            "Wonder Week is happening",
+            "They're overstimulated",
+            "They're understimulated",
+            "They didn't like your vibes today",
+            "It's just a phase (it'll pass in 6-8 weeks)",
+            "They're cluster feeding",
+            "Room temperature is 0.5°F off",
+            "You changed your shampoo",
+            "They're working on a new skill",
+            "Gas (it's always gas)",
+            "They can sense your stress",
+            "Full moon energy",
+            "They're establishing independence",
+            "Sleep regression (there's one every 2 weeks apparently)",
+            "They miss the womb",
+            "They're bored of that toy they loved yesterday",
+            "Witching hour",
+            "They're testing boundaries",
+            "Growth spurt (yes, another one)",
+            "They know you have plans",
+            "Daylight savings happened 3 months ago but they're still adjusting"
+        ];
+
+        let usedReasons = [];
+
+        function getRandomReason() {
+            const availableReasons = reasons.filter(r => !usedReasons.includes(r));
+            
+            if (availableReasons.length === 0) {
+                usedReasons = [];
+                return reasons[Math.floor(Math.random() * reasons.length)];
+            }
+            
+            const randomReason = availableReasons[Math.floor(Math.random() * availableReasons.length)];
+            usedReasons.push(randomReason);
+            return randomReason;
+        }
+
+        function showReason() {
+            const reason = getRandomReason();
+            document.getElementById('reasonText').textContent = reason;
+            document.getElementById('initialButton').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+        }
+
+        function getAnotherReason() {
+            const reason = getRandomReason();
+            document.getElementById('reasonText').textContent = reason;
+        }
+
+        function startOver() {
+            usedReasons = [];
+            document.getElementById('initialButton').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+        }
+
+        // Reset when dropdown changes
+        document.getElementById('complaint').addEventListener('change', function() {
+            startOver();
+        });
+    </script>
+</body>
+</html>
